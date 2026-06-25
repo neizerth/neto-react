@@ -1,22 +1,28 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { use, useEffect, useState, type ReactNode } from "react";
 
 type Pokemon = {
-  name: string;
+	name: string;
 };
 
 type PokemonDataProps = {
-  render: (data: Pokemon[]) => ReactNode;
+	render: (data: Pokemon[]) => ReactNode;
 };
 
 export const PokemonData = ({ render }: PokemonDataProps) => {
-  const [data, setData] = useState([
-    {
-      name: "Ditto",
-    },
-    {
-      name: "Pikachu",
-    },
-  ]);
+	const [data, setData] = useState([
+		{
+			name: "Ditto",
+		},
+		{
+			name: "Pikachu",
+		},
+	]);
 
-  return render(data);
+	useEffect(() => {
+		fetch("https://pokeapi.co/api/v2/pokemon?limit=10")
+			.then((res) => res.json())
+			.then((data) => setData(data.results));
+	}, []);
+
+	return render(data);
 };

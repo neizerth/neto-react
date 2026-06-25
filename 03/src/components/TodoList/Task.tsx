@@ -1,23 +1,22 @@
-export type TodoListTask = {
-  id: string
-  title: string
-  done?: boolean
+export interface TodoListTask {
+	id: string;
+	title: string;
+	done?: boolean;
 }
 
-type TaskProps = TodoListTask & {
-  onStatusToggle?: () => void;
-  onRemove?: () => void 
+interface TaskProps extends TodoListTask {
+	onStatusToggle?: () => void;
+	onRemove?: () => void;
 }
-
 
 export function Task({ title, done, onStatusToggle, onRemove }: TaskProps) {
-  const status = done ? '✅' : '🕐';
+	const status = done ? "✅" : "🕐";
 
-  return (
-    <div>
-      <button onClick={onStatusToggle}>{status}</button> 
-      {title}
-      <button onClick={onRemove}>⛔</button>
-    </div>
-  )
+	return (
+		<div>
+			<button onClick={onStatusToggle}>{status}</button>
+			{title}
+			<button onClick={onRemove}>⛔</button>
+		</div>
+	);
 }

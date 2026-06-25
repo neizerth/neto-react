@@ -1,5 +1,6 @@
 import { combineReducers, createStore } from "redux";
 import { likeReducer } from "./reducers";
+import { ADD_LIKES, RESET_LIKES } from "./actionsTypes";
 // import { ADD_LIKES, RESET_LIKES } from "./actionsTypes";
 
 // const reducer = combineReducers
@@ -10,7 +11,7 @@ const reducer = combineReducers({
 
 // const initialState = {
 //   likes: {
-//     likes: 0,
+//     value: 0,
 //   },
 // };
 
@@ -19,7 +20,7 @@ const reducer = combineReducers({
 //     return {
 //       ...state,
 //       likes: {
-//         likes: state.likes.likes + 1,
+//         value: state.likes.value + action.payload.value,
 //       },
 //     };
 //   }
@@ -27,7 +28,7 @@ const reducer = combineReducers({
 //     return {
 //       ...state,
 //       likes: {
-//         likes: 0,
+//         value: 0,
 //       },
 //     };
 //   }

@@ -7,16 +7,16 @@ import { PieChart } from "./components/PieChart";
 import { WindowSize } from "./components/WindowSize";
 
 function App() {
-  return (
-    <>
-      {/* <CategoriesList /> */}
-      {/* <Caluclator /> */}
-      {/* <CircleOfLife /> */}
-      {/* <PieChart /> */}
-      <WindowSize />
-      {/* {<FnWindowSize />} */}
-    </>
-  );
+	return (
+		<>
+			{/* <CategoriesList /> */}
+			{/* <Caluclator /> */}
+			{/* <CircleOfLife /> */}
+			{/* <PieChart /> */}
+			<WindowSize />
+			{/* {<FnWindowSize />} */}
+		</>
+	);
 }
 
 export default App;

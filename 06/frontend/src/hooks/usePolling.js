@@ -1,20 +1,26 @@
 import { useCallback, useEffect, useState } from "react";
 
-export function usePolling({ url, pollInterval }) {
-  const [data, setData] = useState([]);
+// const {data, loading} = usePolling({
+//   url: NEWS_URL, 
+//   pollInterval: 5000,
+//   defaultValue: []
+// })
+
+export function usePolling({ url, pollInterval, defaultValue }) {
+  const [data, setData] = useState(defaultValue);
   const [loading, setLoading] = useState(true);
 
-  const loadNewsToState = useCallback(() => {
+  const loadNewsToState = useCallback(async () => {
     setLoading(true);
 
-    return fetch(url)
-      .then((r) => r.json())
-      .then((data) => {
-        setData(data);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    try {
+      const r = await fetch(url);
+      const data = await r.json();
+      setData(data);
+    }
+    finally {
+      setLoading(false);
+    }
   }, [url]);
 
   const step = useCallback(() => {

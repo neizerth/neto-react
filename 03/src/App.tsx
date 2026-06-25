@@ -11,42 +11,42 @@ import { v4 } from "uuid";
 import { DynamicTodoList } from "./components/TodoList/DynamicTodoList";
 
 const tasks: TodoListTask[] = [
-  {
-    id: v4(),
-    title: 'Покормить собаку'
-  },
-  {
-    id: v4(),
-    title: 'Купить оленя'
-  },
-  {
-    id: v4(),
-    title: 'Продать жирафа',
-    done: true
-  }
-]
+	{
+		id: v4(),
+		title: "Покормить собаку",
+	},
+	{
+		id: v4(),
+		title: "Купить оленя",
+	},
+	{
+		id: v4(),
+		title: "Продать жирафа",
+		done: true,
+	},
+];
 
 function App() {
-  const [count, setCount] = useState(0);
+	const [count, setCount] = useState(0);
 
-  const onSwitchToggle = (value: string) => {
-    console.log({ value });
-  };
+	const onSwitchToggle = (value: string) => {
+		console.log({ value });
+	};
 
-  return (
-    <>
-      <DynamicTodoList tasks={tasks}/>
-      <StatelessHeart count={count} onLike={() => setCount((x) => x + 1)} />
-      <Person name="Степан" lastName="Иванов" gender="male" />
-      <Switch data={["Вкл", "Выкл"]} onToggle={onSwitchToggle} enabled />
-      <PokemonData
-        render={(data) =>
-          data.map((pokemon) => <div key={pokemon.name}>{pokemon.name}</div>)
-        }
-      /> 
-      <Content>Осторожно, злая собака!</Content>
-    </>
-  );
+	return (
+		<>
+			{/* <DynamicTodoList tasks={tasks} /> */}
+			{/* <StatelessHeart count={count} onLike={() => setCount((x) => x + 1)} /> */}
+			{/* <Person name="Степан" lastName="Иванов" gender="male" /> */}
+			{/* <Switch data={["Вкл", "Выкл"]} onToggle={onSwitchToggle} enabled /> */}
+			<PokemonData
+				render={(data) =>
+					data.map((pokemon) => <div key={pokemon.name}>{pokemon.name}</div>)
+				}
+			/>
+			{/* <Content>Осторожно, злая собака!</Content> */}
+		</>
+	);
 }
 
 export default App;

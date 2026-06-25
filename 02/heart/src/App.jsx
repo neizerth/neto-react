@@ -10,20 +10,20 @@ import { StateHeart } from "./components/StateHeart/StateHeart";
 import { ProductSearch } from "./components/ProductSearch/ProductSearch";
 
 function App() {
-  const [count, setCount] = useState(0);
+	const [count, setCount] = useState(0);
 
-  return (
-    <>
-      {/* <ProductSearch /> */}
+	return (
+		<>
+			<ProductSearch />
 
-      {/* <SimpleHeart /> */}
-      {/* <StateHeart /> */}
-      {/* <HeartCC /> */}
-      {/* <Heart onLike={() => console.log("like!!!")} /> */}
-      {/* <Switch /> */}
-      <EmojiList />
-    </>
-  );
+			{/* <SimpleHeart /> */}
+			{/* <StateHeart /> */}
+			{/* <HeartCC /> */}
+			{/* <Heart onLike={() => console.log("like!!!")} /> */}
+			{/* <Switch /> */}
+			{/* <EmojiList /> */}
+		</>
+	);
 }
 
 export default App;

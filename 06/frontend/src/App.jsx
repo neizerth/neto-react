@@ -6,37 +6,38 @@ import { Loader } from "./components/Loader/Loader";
 import { LanguageContext } from "./config/context";
 
 function App() {
-  const [news, setNews] = useState([]);
-  const [loading, setLoading] = useState(true);
+	const [news, setNews] = useState([]);
+	const [loading, setLoading] = useState(true);
 
-  const loadNewsToState = () => {
-    setLoading(true);
+	const loadNewsToState = () => {
+		setLoading(true);
 
-    loadNews()
-      .then((r) => r.json())
-      .then((data) => {
-        setNews(data);
-      })
-      .finally(() => {
-        setLoading(false);
+		loadNews()
+			.then((r) => r.json())
+			.then((data) => {
+				setNews(data);
+			})
+			.finally(() => {
+				setLoading(false);
 
-        step();
-      });
-  };
-  const step = () => {
-    setTimeout(loadNewsToState, 5000);
-  };
+				step();
+			});
+	};
 
-  useEffect(() => {
-    loadNewsToState();
-  }, []);
+	const step = () => {
+		setTimeout(loadNewsToState, 5000);
+	};
 
-  return (
-    <LanguageContext.Provider value={{ language: "ru" }}>
-      <News data={news} />
-      <Loader loading={loading} />
-    </LanguageContext.Provider>
-  );
+	useEffect(() => {
+		loadNewsToState();
+	}, []);
+
+	return (
+		<LanguageContext.Provider value={{ language: "ru" }}>
+			<News data={news} />
+			<Loader loading={loading} />
+		</LanguageContext.Provider>
+	);
 }
 
 export default App;

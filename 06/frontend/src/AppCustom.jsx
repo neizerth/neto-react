@@ -6,17 +6,18 @@ import { usePolling } from "./hooks/usePolling";
 import { NEWS_URL } from "./config/app";
 
 function App() {
-  const { loading, data } = usePolling({
-    url: NEWS_URL,
-    pollInterval: 5000,
-  });
+	const { loading, data } = usePolling({
+		url: NEWS_URL,
+		pollInterval: 5000,
+		defaultValue: [],
+	});
 
-  return (
-    <LanguageContext.Provider value={{ language: "ru" }}>
-      <News data={data} />
-      <Loader loading={loading} />
-    </LanguageContext.Provider>
-  );
+	return (
+		<LanguageContext.Provider value={{ language: "ru" }}>
+			<News data={data} />
+			<Loader loading={loading} />
+		</LanguageContext.Provider>
+	);
 }
 
 export default App;

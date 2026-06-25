@@ -7,6 +7,7 @@ export const addLikes = (value = 1) => ({
   },
 });
 
+// action creator
 export const resetLikes = () => ({
   type: RESET_LIKES,
 });

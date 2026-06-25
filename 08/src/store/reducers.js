@@ -1,7 +1,7 @@
 import { ADD_LIKES, RESET_LIKES } from "./actionsTypes";
 
 const initialState = {
-  likes: 0,
+  value: 0,
 };
 
 export const likeReducer = (state = initialState, action) => {
@@ -9,12 +9,12 @@ export const likeReducer = (state = initialState, action) => {
     case ADD_LIKES:
       return {
         ...state,
-        likes: state.likes + action.payload.value,
+        value: state.value + action.payload.value,
       };
     case RESET_LIKES:
       return {
         ...state,
-        likes: 0,
+        value: 0,
       };
   }
 

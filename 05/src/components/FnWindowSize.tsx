@@ -2,45 +2,39 @@ import classNames from "classnames";
 import { useState, useEffect, useCallback } from "react";
 
 export function FnWindowSize() {
-  const [width, setWidth] = useState(0)
-  const [height, setHeight] = useState(0);
+	const [width, setWidth] = useState(0);
+	const [height, setHeight] = useState(0);
 
-  const [active, setActive] = useState(true);
+	const [active, setActive] = useState(true);
 
-  const toggleActive = () => setActive(x => !x);
+	const toggleActive = () => setActive((x) => !x);
 
-  const updateWindowSize = useCallback(() => {
-    setWidth(window.innerWidth);
-    setHeight(window.innerHeight);
-  }, [])
+	const updateWindowSize = useCallback(() => {
+		setWidth(window.innerWidth);
+		setHeight(window.innerHeight);
+	}, []);
 
-  useEffect(() => {
-    updateWindowSize();
+	useEffect(() => {
+		updateWindowSize();
 
-    return () => {
-      setActive(false);
-    }
-  }, [])
+		return () => {
+			setActive(false);
+		};
+	}, [updateWindowSize]);
 
-  useEffect(() => {
-    if (active) {
-      window.addEventListener("resize", updateWindowSize);
-    } else {
-      window.removeEventListener("resize", updateWindowSize);
-    }
-  }, [active])
+	useEffect(() => {
+		if (active) {
+			window.addEventListener("resize", updateWindowSize);
+		} else {
+			window.removeEventListener("resize", updateWindowSize);
+		}
+	}, [active, updateWindowSize]);
 
-  const className = classNames(
-    "window-size", 
-    active && "window-size_active"
-  )
+	const className = classNames("window-size", active && "window-size_active");
 
-  return (
-    <div
-      className={className}
-      onClick={toggleActive}
-    >
-      {width}x{height}
-    </div>
-  );
+	return (
+		<div className={className} onClick={toggleActive}>
+			{width}x{height}
+		</div>
+	);
 }
